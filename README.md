@@ -2,7 +2,7 @@
 
 **P2L-CA: An Effective Parameter Tuning Framework for Rehearsal-Free Multi-Label Class-Incremental Learning**
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2601.12714)
+[![arXiv](https://img.shields.io/badge/arXiv-2601.12714-b31b1b.svg)](https://arxiv.org/abs/2601.12714)
 
 Official implementation of P2L-CA, a parameter-efficient and rehearsal-free framework for Multi-Label Class-Incremental Learning (MLCIL). P2L-CA integrates a **Prompt-to-Label (P2L)** module, which uses class-specific prompts to disentangle co-occurring categories, with a **Continuous Adapter (CA)** module that bridges the domain gap between pre-trained models and downstream tasks. The method requires no memory buffer and updates only a small set of trainable parameters.
 
@@ -27,10 +27,16 @@ Download MS-COCO, PASCAL VOC, and CIFAR-100, and organize them under `./data`. S
 ## Training
 
 ```bash
-python main.py --config configs/coco_b40c10.yaml
-```
-
-Replace the config to switch datasets/protocols (e.g. `voc_b10c2.yaml`, `coco_b20c4.yaml`).
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.launch --nproc_per_node 2 --master_port=22222 main.py \
+--options configs/ca_p2l_21k_withoutLanguage.yaml \
+nb_classes 80 base_classes 10 task_size 10  epochs 20  \
+num_adapter_layers 9 \
+use_text_feature False class_specific_prompt True task_specific_prompt False fix_general_prompt False prompt_length 4 text_insert_layer 6 \
+use_prompt_classify True \
+excel_path  \
+output_dir 
+                                                                                                                                         
+Replace the config to switch configs/ .
 
 ##  pretrained models
 
