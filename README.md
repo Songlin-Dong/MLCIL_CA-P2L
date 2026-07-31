@@ -37,7 +37,7 @@ excel_path  \
 output_dir 
                                                                                                                                          
 Replace the config to switch configs/ .
-
+```
 ##  pretrained models
 
 CLIP pretrained ViT-B: ./pretrained_models/ViT-B-16.pt
