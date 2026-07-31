@@ -1,0 +1,93 @@
+# incremental
+nb_classes: 20
+base_classes: 10
+task_size: 2
+# run_task_num: 1
+
+# other params
+task_specific_prompt: True
+fix_other_prompt: True
+# use_cross_attn: True 
+use_text_feature: True
+use_prompt_classify: True
+learn_new_logits: False
+text_insert_layer: 0
+fix_general_prompt: 
+prompt_length: 16
+sleep_hour: 0
+
+# datasets
+data_path: ./datasets/voc2007
+dataset: voc2007
+input_size: 224
+
+# dataloader
+batch_size: 64
+pin_mem: False
+num_workers: 2
+
+opt: 'adam'
+opt_eps: 0.00000001
+clip_grad: 1.0
+momentum: 0.9
+weight_decay: 0.0 
+reinit_optimizer: True
+
+lr: 0.0008
+unscale_lr: False
+sched: cosine
+min_lr: 0
+
+# kd loss
+use_kd: False
+kd_coeff: 0
+
+# training
+train_mask: True
+epochs: 20
+seed: 42
+
+# end_epoch: 20
+
+# eval
+eval: False
+only_seen: True
+eval_freq: 5
+
+# pseudo label
+pseudo_label: False
+
+# model
+model: ca_p2l
+pretrained: True
+checkpoint_path: 
+
+# Adapter
+ffn_num: 64
+ADAM_temp: False
+fc_type: linear
+num_adapter_layers: 12
+learnable_adapter: 0
+
+# vit
+embed_dim: 768
+use_pos_embed: True
+drop_rate: 0.0
+drop_path: 0.0
+
+# rehearsal
+rehearsal: False
+anchors_per_cls: 0
+sample_method: 
+
+# resume
+resume: 
+old_dataset_path: 
+low_range: 
+
+# output
+# output_dir: ./outputs/ADAM/ca_p2l/ca_p2l_8e4lrAdam_cosine_bs64_gpu2_wd0_ep20_singleNet_textFeatureInputImage_onePrompt64_FixPrompt_80promptClassify_adapter12_textInsert0_separateLNwithTwo
+output_dir: ./outputs/ADAM/ca_p2l/ca_p2l_8e4lrAdam_cosine_bs64_gpu2_wd0_ep20_singleNet_textFeatureInputImage_multiPrompt_FixPrompt_80promptClassify_adapter12_textInsert11_separateLNwithTwo_debug
+excel_path: 'ADAM.xlsx'
+print_freq: 100
+
